@@ -47,7 +47,7 @@ if VARIANT == "normal":
 cells[bg] = 0
 sprite = Image.fromarray(cells)
 top = compose(sys.argv[1] if len(sys.argv) > 1 else "eclipse", sprite)
-top.save("haut.png" if VARIANT == "normal" else "haut-shiny.png")
+top.save("top.png" if VARIANT == "normal" else "top-shiny.png")
 
 def rgb15(c):
     return ((int(c[0]) >> 3) | (int(c[1]) >> 3) << 5 | (int(c[2]) >> 3) << 10 | 0x8000).to_bytes(2, "little")
@@ -112,7 +112,7 @@ def animated_top():  # turning rays (palette cycling) + floating sprite (its own
     def indexed(pixels, limit):  # palette of the 15 bit colors really used, reduced only if too many
         colors, inverse = np.unique(pixels >> 3, axis=0, return_inverse=True)
         inverse = inverse.reshape(-1)
-        print(f"{len(colors)} couleurs, {limit} places")
+        print(f"{len(colors)} colors, {limit} slots")
         if len(colors) > limit:  # reduce the distinct colors, so that rare ones (silver letters) survive
             q = Image.fromarray((colors * 8).astype(np.uint8)[None]).quantize(limit, dither=Image.Dither.NONE)
             inverse = np.array(q)[0][inverse]
@@ -152,7 +152,7 @@ def animated_top():  # turning rays (palette cycling) + floating sprite (its own
         + np.rint(wave * 255).astype(np.uint8).tobytes() + levels.tobytes())
 
 animated_top()
-bitmap(bottom("anneaux", VARIANT), "bottombg.bin")
+bitmap(bottom("coils", VARIANT), "bottombg.bin")
 pixel_cell("bannerListCell", (256, 49), (3, 200, 40), False)
 pixel_cell("bannerListCellSelected", (256, 49), (3, 200, 40), True)
 pixel_cell("gridcell", (64, 64), (0, 48, 48), False)

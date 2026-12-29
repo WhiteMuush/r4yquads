@@ -24,7 +24,7 @@ def scales():  # near black, faint overlapping scales
             a[arc] += np.array((15, 14, 18)) * (.4 + .6 * cy / H)
     return a
 
-def marques():  # the glowing ring markings of the body, coming in from both sides
+def markings():  # the glowing ring markings of the body, coming in from both sides
     a = scales()
     def lines(d):
         for s in (lambda x: x, lambda x: 255 - x):
@@ -36,7 +36,7 @@ def marques():  # the glowing ring markings of the body, coming in from both sid
     glow(a, m, (150, 110, 0)); a[m] = YELLOW
     return a
 
-def anneaux(variant="shiny"):  # a coil of the body under the poster, its rings and fins, the markings up top
+def coils(variant="shiny"):  # a coil of the body under the poster, its rings and fins, the markings up top
     a = scales()
     body_col, body_hi, body_lo, fin_col, fin_dark = SLATE, SLATE_HI, SLATE_LO, ORANGE, RED
     if variant == "normal":
@@ -84,10 +84,10 @@ def stratosphere():  # where it lives: above the planet, in the ozone layer
     a[planet] = np.array((8, 40, 74)) + (np.sin(XX / 17 + YY / 6) + np.sin(XX / 9 - YY / 11))[planet][:, None] * np.array((2, 14, 8))
     return a
 
-BOTTOMS = {"marques": marques, "anneaux": anneaux, "stratosphere": stratosphere}
+BOTTOMS = {"markings": markings, "coils": coils, "stratosphere": stratosphere}
 
 def bottom(name, variant="shiny"):
-    a = anneaux(variant) if name == "anneaux" else BOTTOMS[name]()
+    a = coils(variant) if name == "coils" else BOTTOMS[name]()
     return Image.fromarray(ds(np.clip(a, 0, 255)))
 
 if __name__ == "__main__":
@@ -100,4 +100,4 @@ if __name__ == "__main__":
             p.line([(x - 5 * s, 90), (x + 5 * s, 103), (x - 5 * s, 116)], fill=(248, 192, 40), width=4)
         sheet.paste(im.resize((512, 384), Image.NEAREST), (8 + n * 520, 30))
         d.text((8 + n * 520, 4), f"{n + 1}. {name}", fill=(255, 255, 255), font_size=20)
-    sheet.save("fonds-bas.png")
+    sheet.save("bottom-screens.png")

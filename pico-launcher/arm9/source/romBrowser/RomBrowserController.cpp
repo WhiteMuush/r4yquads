@@ -69,7 +69,7 @@ void RomBrowserController::NavigateUp()
     if (f_getcwd(path, 256) == FR_OK)
     {
         u32 length = strlen(path);
-        if (length > 0 && (path[length - 1] == '/' || (length >= 5 && !strcmp(path + length - 5, "/Jeux"))))
+        if (length > 0 && (path[length - 1] == '/' || (length >= 6 && !strcmp(path + length - 6, "/Games"))))
         {
             ShowQuitPrompt();
             return;
@@ -133,7 +133,7 @@ void RomBrowserController::Update()
             else
             {
                 // open straight on the game list when the card has one
-                NavigateToPath(f_stat("/Jeux", nullptr) == FR_OK ? "/Jeux" : "/");
+                NavigateToPath(f_stat("/Games", nullptr) == FR_OK ? "/Games" : "/");
             }
             break;
         }
