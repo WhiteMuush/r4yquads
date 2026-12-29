@@ -44,12 +44,20 @@ That finds the card, installs the menu, copies your games and fetches their cove
 
 ## Status
 
-It runs in an emulator and has **not been tested on a real console yet**. The reason is very technical: no money, no cartridge.
+It runs in an emulator and has **not been tested on a real console yet**. The reason is very technical: no money, no cartridge. (I have no money)
 
 <img src="docs/sad-ash.gif" alt="Ash, devastated, while Pikachu tries to help" width="100%">
 
-<p align="center"><i>Live footage of the developer checking the price of a DSpico.</i></p>
+<p align="center"><i>Live footage of the ideas guy checking the price of a DSpico.</i></p>
 
 ## Credits
 
 Built on [Pico Launcher](https://github.com/LNH-team/pico-launcher) by the LNH team. A fan project, not affiliated with Nintendo; no game is included. The console in the picture is a mock-up. [Full credits](docs/wiki/how-it-works.md#credits).
+
+## A friendly note
+
+I'm not a developer. I'm the one who had the idea, and I used AI to build it.
+
+I know AI is a tense subject right now, and I understand why. I'm not claiming anyone's craft or calling myself something I'm not. I just love bringing ideas like this one to life, and without that help it would have stayed in my head.
+
+If you are a developer and feel like doing it better, please do. I'd be happy to see it. Peace.
