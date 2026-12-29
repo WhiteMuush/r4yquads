@@ -14,6 +14,10 @@ The DS Lite came out in 2006, and flashcart menus still tend to look like a file
 
 Put your games on a microSD card, slot it into a DSpico cartridge and turn the console on. Rayquaza hovers over slow golden rays on the top screen. Below, your games show up as box art, one at a time. Pick one, press A, play.
 
+<p align="center">
+  <img src="docs/rayquaza.gif" alt="Rayquaza" width="220">
+</p>
+
 ## Features
 
 - **Your library as box art.** Browse with the D-pad or the stylus. No cover? The file name steps in.
