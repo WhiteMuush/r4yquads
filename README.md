@@ -2,7 +2,7 @@
 
 # R4YQUADS
 
-**A Rayquaza game menu for your Nintendo DS.**
+**Turn your Nintendo DS flashcart menu into an animated Rayquaza shelf of box art.**
 
 <img src="docs/demo.webp" alt="The menu on a DS Lite" width="640">
 
@@ -49,6 +49,8 @@ It runs in an emulator and has **not been tested on a real console yet**. The re
 <img src="docs/sad-ash.gif" alt="Ash, devastated, while Pikachu tries to help" width="100%">
 
 <p align="center"><i>Live footage of the ideas guy checking the price of a DSpico.</i></p>
+
+**Got a DSpico? You can be the first to run it on real hardware.** [Tell me how it went](https://github.com/WhiteMuush/r4yquads/issues/new), good or bad. And if you like it, a star helps other people find it.
 
 ## Credits
 
