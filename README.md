@@ -1,34 +1,47 @@
-<p align="center">
-  <img src="docs/title.png" alt="R4YQUADS" width="480">
-</p>
+<div align="center">
 
-<p align="center">
-  <img src="docs/demo.webp" alt="The menu on a DS Lite" width="640">
-</p>
+# R4YQUADS
 
-**The DS Lite came out in 2006. I thought its game menu could use a dragon.**
+**A Rayquaza game menu for your Nintendo DS Lite.**
 
-R4YQUADS is what you see when you flip the power switch with a DSpico cartridge inside: no grey list of file names, just Rayquaza hovering over slow golden rays, and your games underneath, one big box art at a time.
+<img src="docs/demo.webp" alt="The menu on a DS Lite" width="640">
 
-**Pick a game like it's a shelf.** Swipe through your covers with the D-pad or the stylus. Press A. Play.
+[Install](#install) · [Features](#features) · [How it works](docs/wiki/how-it-works.md)
 
-**Go shiny.** One tap in the settings and the whole menu turns into Shiny Rayquaza. Yes, it was necessary.
+</div>
 
-<p align="center">
-  <img src="docs/shiny.png" alt="Shiny theme" width="400">
-</p>
+The DS Lite came out in 2006, and flashcart menus still tend to look like a file explorer. R4YQUADS replaces that with something you actually want to see when you flip the power switch.
 
-**Setup takes one command.** Drop your games in a folder, plug in the microSD card, run `./install.sh`. It finds the card, copies everything and fetches the covers while you look for your stylus.
+Put your games on a microSD card, slot it into a DSpico cartridge and turn the console on. Rayquaza hovers over slow golden rays on the top screen. Below, your games show up as box art, one at a time. Pick one, press A, play.
 
-**No accidental goodbyes.** Leaving asks first, and the cursor waits on "No". Your button-mashing is safe.
+## Features
 
-**Squeezed out of old hardware.** A 67 MHz processor, two tiny screens, no operating system, and a few tricks straight from the 2000s to make it all move.
+- **Your library as box art.** Browse with the D-pad or the stylus. No cover? The file name steps in.
+- **A top screen that moves.** Turning rays and a floating Rayquaza, on a 67 MHz processor.
+- **Go shiny.** Switch to the Shiny Rayquaza theme from the settings.
+- **No accidental goodbyes.** Quitting asks first, and the cursor waits on "No".
+- **One-command setup.** Covers download themselves.
 
-**The honest part:** it runs beautifully in an emulator, and it has not met a real console yet. The cartridge is still on the wish list.
+## What you need
 
-## Curious?
+- A Nintendo DS Lite
+- A DSpico flashcart
+- A FAT32 microSD card
+- Your own game dumps
+- A Linux computer to run the installer
 
-- [Install it](docs/wiki/install.md)
-- [How it works](docs/wiki/how-it-works.md)
+## Install
 
-<sub>A fan project, not affiliated with Nintendo. No game included. The console in the pictures is a mock-up: <a href="docs/wiki/how-it-works.md#credits">credits</a>.</sub>
+1. Download this repository.
+2. Drop your games (`.nds` or `.zip`) into [`games/`](games).
+3. Plug in the microSD card and run `./install.sh`.
+
+That finds the card, installs the menu, copies your games and fetches their covers. Nothing gets formatted or deleted. No card reader, or want your own covers? See the [install guide](docs/wiki/install.md).
+
+## Status
+
+It runs in an emulator and has **not been tested on a real console yet**.
+
+## Credits
+
+Built on [Pico Launcher](https://github.com/LNH-team/pico-launcher) by the LNH team. A fan project, not affiliated with Nintendo; no game is included. The console in the picture is a mock-up. [Full credits](docs/wiki/how-it-works.md#credits).
