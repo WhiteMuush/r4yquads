@@ -35,4 +35,5 @@ Working in melonDS 1.1. Not tested on a real console: game launching and the ins
 
 - [Pico Launcher](https://github.com/LNH-team/pico-launcher) (commit `b087565`, zlib licence) by the LNH team, modified here.
 - Console picture: a repainted [photo by Evan-Amos](https://commons.wikimedia.org/wiki/File:Nintendo-DS-Lite-Black-Open.png) (public domain). This edition does not exist. Screens were captured in the emulator with placeholder entries.
-- Pokémon, Rayquaza and the cover art belong to Nintendo, Game Freak and The Pokémon Company. The rights of `design/source.jpg` are unchecked: remove the Pokémon artwork before any public release.
+- Animated Rayquaza sprite on the front page: Pokémon Black and White, via [PokeAPI/sprites](https://github.com/PokeAPI/sprites).
+- Pokémon, Rayquaza and the cover art belong to Nintendo, Game Freak and The Pokémon Company. The rights of `design/source.jpg` are unchecked: remove the Pokémon artwork and sprite before any public release.
