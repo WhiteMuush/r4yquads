@@ -37,4 +37,4 @@ Working in melonDS 1.1. Not tested on a real console: game launching and the ins
 - Console picture: a repainted [photo by Evan-Amos](https://commons.wikimedia.org/wiki/File:Nintendo-DS-Lite-Black-Open.png) (public domain). This edition does not exist. Screens were captured in the emulator with placeholder entries.
 - Animated Rayquaza sprite on the front page: Pokémon Black and White, via [PokeAPI/sprites](https://github.com/PokeAPI/sprites).
 - Sad Ash banner: a scene from the Pokémon anime, found on [Tenor](https://tenor.com).
-- Pokémon, Rayquaza and the cover art belong to Nintendo, Game Freak and The Pokémon Company. The rights of `design/source.jpg` are unchecked: remove the Pokémon artwork and sprite before any public release.
+- Pokémon, Rayquaza and the cover art belong to Nintendo, Game Freak and The Pokémon Company. The author of the artwork in `design/source.jpg` is unknown. If any of this is yours and you want it credited or removed, open an issue.
