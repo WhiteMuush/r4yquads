@@ -1,0 +1,51 @@
+<!doctype html>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DS Lite</title>
+<style>
+  body { margin:0; box-sizing:border-box; height:100dvh; padding-bottom:120px; display:grid; place-items:center; background:#44464d; }
+  #ds { position:relative; width:min(92vw, calc((100dvh - 140px) * 512 / 896), 512px); aspect-ratio:512 / 896; }
+  #screen { position:absolute; inset:0; }
+  /* hinge: covers the emulator gap (rows 384 to 512 of 896) so the two screens read as separate */
+  #hinge { position:absolute; left:-2px; right:-2px; top:calc(384 / 896 * 100%); height:calc(128 / 896 * 100%);
+           background:#44464d; pointer-events:none; }
+  #hinge::after { content:""; position:absolute; left:0; right:0; top:50%; height:6px; margin-top:-3px; background:#2b2c31; }
+  #pad { position:fixed; left:0; right:0; bottom:0; height:120px; display:flex; justify-content:center; align-items:center; gap:22px; }
+  #pad div { display:grid; grid-template-columns:repeat(3, 46px); grid-auto-rows:46px; gap:4px; }
+  #pad button { border:0; border-radius:10px; background:#2b2c31; color:#eee; font:600 17px sans-serif;
+                touch-action:none; user-select:none; -webkit-user-select:none; }
+  #pad button:active { background:#c9a227; }
+</style>
+<div id="ds"><div id="screen"></div><div id="hinge"></div></div>
+<div id="pad">
+  <div><button data-key="65361" style="grid-area:1/1/3/2">◀</button><button data-key="65362">▲</button><button data-key="65363" style="grid-area:1/3/3/4">▶</button><button data-key="65364" style="grid-area:2/2">▼</button></div>
+  <div><button data-key="113">L</button><span></span><button data-key="119">R</button><button data-key="122">B</button><span></span><button data-key="120">A</button></div>
+</div>
+<script type="module">
+  import RFB from './core/rfb.js';
+  let rfb;
+  const connect = () => {
+    rfb = new RFB(document.getElementById('screen'),
+      `${location.protocol === 'https:' ? 'wss' : 'ws'}://${location.host}/websockify`);
+    rfb.scaleViewport = true;
+    // A tap sends press and release at the same instant, which the console never sees: it samples
+    // the stylus once per frame. Hold every press for a few frames, like a real finger.
+    const button = rfb._handleMouseButton.bind(rfb);
+    let pressedAt = 0;
+    rfb._handleMouseButton = (x, y, down, mask) => {
+      if (down) { pressedAt = Date.now(); button(x, y, down, mask); }
+      else setTimeout(() => button(x, y, down, mask), Math.max(0, 80 - (Date.now() - pressedAt)));
+    };
+    rfb.background = '#44464d';
+    rfb.addEventListener('disconnect', () => { document.getElementById('screen').replaceChildren(); setTimeout(connect, 2000); });
+  };
+  connect();
+  // On-screen console buttons, held long enough for the console to read them.
+  for (const key of document.querySelectorAll('#pad button')) {
+    const sym = Number(key.dataset.key);
+    let since = 0;
+    const send = (down) => rfb.sendKey(sym, null, down);
+    const release = () => { if (since) { setTimeout(() => send(false), Math.max(0, 80 - (Date.now() - since))); since = 0; } };
+    key.addEventListener('pointerdown', (e) => { e.preventDefault(); since = Date.now(); send(true); });
+    for (const end of ['pointerup', 'pointercancel', 'pointerleave']) key.addEventListener(end, release);
+  }
+</script>

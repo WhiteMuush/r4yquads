@@ -1,0 +1,14 @@
+# generated
+sdroot/
+release/
+design/*.png
+design/__pycache__/
+# local mockups
+design/anime.gif
+design/references.*
+design/gabarit-*.svg
+design/make.py
+design/demo_games.py
+# local copies of the upstream history
+.upstream/
+melonds-src/

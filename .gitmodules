@@ -1,0 +1,3 @@
+[submodule "pico-launcher/libs/libtwl"]
+	path = pico-launcher/libs/libtwl
+	url = https://github.com/Gericom/libtwl.git
