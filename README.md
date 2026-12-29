@@ -44,7 +44,11 @@ That finds the card, installs the menu, copies your games and fetches their cove
 
 ## Status
 
-It runs in an emulator and has **not been tested on a real console yet**.
+It runs in an emulator and has **not been tested on a real console yet**. The reason is very technical: no money, no cartridge.
+
+<img src="docs/sad-ash.gif" alt="Ash, devastated, while Pikachu tries to help" width="100%">
+
+<p align="center"><i>Live footage of the developer checking the price of a DSpico.</i></p>
 
 ## Credits
 
