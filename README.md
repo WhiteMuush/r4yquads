@@ -2,7 +2,7 @@
 
 # R4YQUADS
 
-**A Rayquaza game menu for your Nintendo DS Lite.**
+**A Rayquaza game menu for your Nintendo DS.**
 
 <img src="docs/demo.webp" alt="The menu on a DS Lite" width="640">
 
@@ -10,7 +10,7 @@
 
 </div>
 
-The DS Lite came out in 2006, and flashcart menus still tend to look like a file explorer. R4YQUADS replaces that with something you actually want to see when you flip the power switch.
+The DS came out in 2004, and flashcart menus still tend to look like a file explorer. R4YQUADS replaces that with something you actually want to see when you flip the power switch.
 
 Put your games on a microSD card, slot it into a DSpico cartridge and turn the console on. Rayquaza hovers over slow golden rays on the top screen. Below, your games show up as box art, one at a time. Pick one, press A, play.
 
@@ -28,7 +28,7 @@ Put your games on a microSD card, slot it into a DSpico cartridge and turn the c
 
 ## What you need
 
-- A Nintendo DS Lite
+- A Nintendo DS, DS Lite, DSi or 3DS. On DSi and 3DS, the DSpico firmware needs its [WRFUxxed exploit](https://github.com/LNH-team/dspico/blob/develop/GUIDE.md)
 - A DSpico flashcart
 - A FAT32 microSD card
 - Your own game dumps
