@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/title.png" alt="R4YQUADS" width="100%">
+  <img src="docs/title.png" alt="R4YQUADS" width="480">
 </p>
 
 <p align="center">
@@ -42,8 +42,11 @@ Linux, with [uv](https://docs.astral.sh/uv/) or Python 3 and Pillow. Without a c
 Requires Docker, uv and the submodule (`git clone --recurse-submodules`).
 
 ```bash
-docker compose -f emu/compose.yml up -d --build   # melonDS in your browser, on 127.0.0.1:6080
-./test/run.sh                                     # themes, build, SD archive, on-screen checks
+# emulator in your browser, 127.0.0.1:6080
+docker compose -f emu/compose.yml up -d --build
+
+# build, package and check on screen
+./test/run.sh
 ```
 
 The menu is in `pico-launcher/`, the themes in `design/`.
