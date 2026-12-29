@@ -1,77 +1,102 @@
 <p align="center">
-  <img src="docs/title.png" alt="R4YQUADS, a custom menu for Nintendo DS Lite" width="100%">
+  <img src="docs/title.png" alt="R4YQUADS" width="100%">
 </p>
-
-Un menu pour DS Lite aux couleurs de Rayquaza, lancé automatiquement par une cartouche **DSpico**. Une jaquette à la fois, en grand, deux flèches, et c'est tout.
 
 <p align="center">
-  <img src="docs/demo.gif" alt="Défilement des jeux Pokémon dans le menu" width="340">
+  A custom game menu for the Nintendo DS Lite, running on the <b>DSpico</b> flashcart.<br>
+  C++ on bare metal: two 256×192 screens, a 67 MHz ARM9, no operating system.
 </p>
-
-## Les Pokémon
 
 <p align="center">
-  <img src="docs/pokemon.png" alt="Diamond, Pearl, Platinum, HeartGold, SoulSilver, Black, White, Black 2, White 2" width="100%">
+  <img src="docs/demo.gif" alt="The menu on a DS Lite (screens captured in melonDS)" width="640">
 </p>
 
-| Région | Versions |
+## Under the hood
+
+| What you see | How the hardware does it |
 | --- | --- |
-| Sinnoh | Diamond, Pearl, Platinum |
-| Johto | HeartGold, SoulSilver |
-| Unys | Black, White, Black 2, White 2 |
+| Rays turning behind Rayquaza | Palette cycling: the picture never changes, its ray colours are rewritten at every VBlank |
+| Rayquaza floating | A separate tiled layer, moved by its scroll register: ±2 px over 3 s |
+| Arrows | Untextured quads drawn by the DS 3D engine |
+| Touch input | Reacts on contact, with a guard against a stylus that bounces |
+| "Return to DS menu" | The ARM9 asks the ARM7, which owns the power chip, to switch the console off |
+| Theme switch | A theme owns most of VRAM, so the menu restarts cleanly to load the other one |
 
-Aucun jeu n'est fourni. Chacun ajoute les copies de ses propres cartouches dans le dossier `Jeux/`.
+## Features
 
-## À l'écran
+- One large cover at a time, driven by buttons or touch.
+- Two themes, **Green** and **Shiny**, switchable on the console.
+- Falls back to the file name when a game has no cover.
+- Quit prompt defaulting to **No**: pressing A twice will not turn the console off.
 
-| Accueil | Réglages | Thème shiny | Quitter |
-| :---: | :---: | :---: | :---: |
-| <img src="docs/home.png" width="200"> | <img src="docs/settings.png" width="200"> | <img src="docs/shiny.png" width="200"> | <img src="docs/quit.png" width="200"> |
+| Library | Settings |
+| :---: | :---: |
+| <img src="docs/home.png" width="400"> | <img src="docs/settings.png" width="400"> |
+| **Shiny theme** | **Quit prompt** |
+| <img src="docs/shiny.png" width="400"> | <img src="docs/quit.png" width="400"> |
 
-- Écran du haut animé : Rayquaza flotte, les rayons tournent.
-- Deux thèmes, vert et shiny, changeables depuis les réglages.
-- Un jeu sans jaquette affiche le nom de son fichier.
+## Controls
 
-## Commandes
-
-| Bouton | Action |
+| Input | Action |
 | --- | --- |
-| Gauche, droite, ou les flèches à l'écran | Changer de jeu |
-| A | Lancer le jeu |
-| L | Retour, puis proposition de quitter |
-| R | Réglages |
+| D-pad left / right, on-screen arrows | Browse |
+| A | Launch |
+| L | Back, then quit prompt |
+| R | Settings |
 
-## Installer sur la cartouche
+## Install
 
-1. Construire l'archive avec `./test/run.sh` : elle arrive dans `release/carte-r4yquads.zip`.
-2. Décompresser son contenu à la racine d'une microSD en FAT32.
-3. Copier ses jeux dans `Jeux/`.
-4. Jaquettes (facultatif) : `_pico/covers/user/<nom du fichier>.nds.bmp`, image 128×96 en 256 couleurs, dessin dans le coin haut gauche sur 106×96.
-
-## Développer
-
-Il faut Docker et [uv](https://docs.astral.sh/uv/).
+1. Get this repository (**Code → Download ZIP**, or `git clone`).
+2. Drop your games into the [`games/`](games) folder: `.nds` files, or `.zip` files containing them.
+3. Plug in a FAT32 microSD card and run:
 
 ```bash
-git clone --recurse-submodules <url du dépôt>
-docker compose -f emu/compose.yml up -d --build   # émulateur sur 127.0.0.1:6080
-./test/run.sh                                     # thèmes, compilation, archive, vérification à l'écran
+./install.sh
 ```
 
-| Dossier | Contenu |
+That is all. The installer finds the card, installs the menu, copies your games and downloads their covers. Run it again whenever you add a game.
+
+It never formats or deletes anything, leaves your saves and settings alone, and keeps a copy of any previous menu as `_picoboot.nds.bak`. To fetch a cover it sends only the game's four-character code to [GameTDB](https://www.gametdb.com).
+
+Linux, with [uv](https://docs.astral.sh/uv/) (recommended) or Python 3 with Pillow. No card reader on your computer? Unzip `dist/r4yquads-sdcard.zip` to the root of the card from any device and put your games in `Games/`.
+
+## Build from source
+
+Only needed to change the menu. Requires Docker, uv and the submodule (`git clone --recurse-submodules`).
+
+```bash
+docker compose -f emu/compose.yml up -d --build   # melonDS in your browser, on 127.0.0.1:6080
+./test/run.sh                                     # themes, build, SD archive, on-screen checks
+```
+
+## Layout
+
+```
+pico-launcher/   the menu (C++), modified Pico Launcher
+install.sh       one-command install on a microSD card
+games/           drop your games here (never committed)
+dist/            prebuilt SD card archive
+design/          Python generators for both themes
+emu/             melonDS in Docker, streamed through noVNC
+test/            boots the SD archive and compares the screen pixel by pixel
+base/            DSpico release files the archive is built from
+```
+
+## Status
+
+| | |
 | --- | --- |
-| `pico-launcher/` | Le menu (C++), version modifiée de Pico Launcher |
-| `design/` | Les scripts qui génèrent les deux thèmes |
-| `emu/` | melonDS dans Docker, affiché dans le navigateur |
-| `test/` | Démarre l'archive dans l'émulateur et compare l'écran |
-| `base/` | La version officielle pour DSpico, base de l'archive |
+| melonDS 1.1 | Working |
+| Real DS Lite + DSpico | **Not tested yet** |
+| Launching a game | Not verified |
+| Installer | Tested on a simulated card, not a physical one |
 
-## État
+The screens on this page were captured in the emulator, with placeholder entries in place of games, then set into a photo of a DS Lite. No game is included.
 
-Le menu fonctionne dans l'émulateur melonDS. **Il n'a pas encore été essayé sur une vraie DS**, et le lancement d'un jeu n'a pas pu y être vérifié. Toutes les images de cette page viennent de l'émulateur, avec des entrées de démonstration à la place des jeux.
+## Credits
 
-## Crédits et droits
+Built on [Pico Launcher](https://github.com/LNH-team/pico-launcher) (commit `b087565`, zlib licence) by the LNH team, modified here.
 
-- Basé sur [Pico Launcher](https://github.com/LNH-team/pico-launcher) (commit `b087565`) de la LNH team, licence zlib. La version présente ici est modifiée.
-- Pokémon, Rayquaza et les jaquettes appartiennent à Nintendo, Game Freak et The Pokémon Company. Jaquettes : [GameTDB](https://www.gametdb.com).
-- Projet personnel, sans lien avec ces sociétés. Les droits de l'image de départ (`design/source.jpg`) n'ont pas été vérifiés : retirer les visuels Pokémon avant toute diffusion publique.
+Console photo by [Evan-Amos](https://commons.wikimedia.org/wiki/File:Nintendo-DS-Lite-Black-Open.png), public domain.
+
+Pokémon, Rayquaza and the cover art are property of Nintendo, Game Freak and The Pokémon Company; covers from [GameTDB](https://www.gametdb.com). Unaffiliated personal project. The rights of `design/source.jpg` are unchecked: remove the Pokémon artwork before any public release.

@@ -6,12 +6,13 @@ from playwright.sync_api import sync_playwright
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 os.chdir(ROOT)
-ZIP = "release/carte-r4yquads.zip"
+ZIP = "dist/r4yquads-sdcard.zip"
 os.makedirs("release", exist_ok=True)
+os.makedirs("dist", exist_ok=True)
 failures = []
 
 def check(ok, label):
-    print(("OK    " if ok else "ECHEC ") + label)
+    print(("OK    " if ok else "FAIL  ") + label)
     if not ok:
         failures.append(label)
 
@@ -20,7 +21,7 @@ subprocess.run([sys.executable, "theme.py"], cwd="design", check=True)
 # 1. card = official release + our launcher build + our theme + our settings
 subprocess.run(["./build.sh"], check=True, stdout=subprocess.DEVNULL)
 theme = "sdroot/_pico/themes/rayquaza"
-with zipfile.ZipFile("base/carte-ds-dspico.zip") as src, zipfile.ZipFile(ZIP, "w", zipfile.ZIP_DEFLATED) as out:
+with zipfile.ZipFile("base/dspico-base.zip") as src, zipfile.ZipFile(ZIP, "w", zipfile.ZIP_DEFLATED) as out:
     for item in src.infolist():
         if item.filename != "_picoboot.nds":
             out.writestr(item, src.read(item))
@@ -34,7 +35,7 @@ with zipfile.ZipFile("base/carte-ds-dspico.zip") as src, zipfile.ZipFile(ZIP, "w
 sizes = {"topbg": 98304, "bottombg": 98304, "bannerListCell": 12544, "bannerListCellSelected": 12544,
          "toprays": 49152, "toptiles": 43008, "topspritepltt": 512, "toppltt": 512, "topanim": 46, "bannerListCellPltt": 64, "bannerListCellSelectedPltt": 64, "scrim": 336}
 for name, size in sizes.items():
-    check(os.path.getsize(f"{theme}/{name}.bin") == size, f"{name}.bin fait {size} octets")
+    check(os.path.getsize(f"{theme}/{name}.bin") == size, f"{name}.bin is {size} bytes")
 
 # 3. boot a throwaway emulator on the unzipped card
 image = subprocess.check_output(["docker", "inspect", "-f", "{{.Config.Image}}", "ds-emu-emu-1"], text=True).strip()
@@ -65,13 +66,13 @@ def screen(source):
 shot = screen("release/capture.png")
 top = shot[0:384:2, 0:512:2]
 next_top = screen(io.BytesIO(later))[0:384:2, 0:512:2]
-expected = screen("design/haut.png") & 0xF8
+expected = screen("design/top.png") & 0xF8
 # the title letters do not move; around them the rays turn and the sprite floats
 letters = expected[162:].max(axis=2) > 120
 letters[:, :16] = False  # the noVNC side handle sits on the left edge of the page
 match = (np.abs(top - expected).max(axis=2)[162:][letters] <= 12).mean()
-check(match > 0.99, f"titre conforme a {match:.2%}")
+check(match > 0.99, f"title matches at {match:.2%}")
 moved = (np.abs(top - next_top).max(axis=2)[:160, 16:] > 8).mean()
-check(moved > 0.05, f"le haut est anime ({moved:.0%} des pixels changent)")
-check(shot[512:, :].max() > 100, "la liste s'affiche sur l'ecran du bas")
+check(moved > 0.05, f"top screen is animated ({moved:.0%} of pixels change)")
+check(shot[512:, :].max() > 100, "game list shows on the bottom screen")
 sys.exit(1 if failures else 0)
